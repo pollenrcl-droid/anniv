@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            height: 100%; width: 100%;
+            overflow: hidden; font-family: 'Cairo', sans-serif;
+            background-color: #000;
+        }
+
+        /* 1. El Background: Rka7tlek el position hna */
+        .bg-image {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('background.jpg');
+            background-size: cover;
+            /* HNA EL FAZA: radd'ha 10% bech el wjouh tatla3 l-fouq */
+            background-position: center 30%; 
+            z-index: 1;
+            opacity: 0; 
+            filter: blur(8px) brightness(0.6); 
+            transition: opacity 2.5s ease-in-out, transform 3s ease;
+        }
+
+        .main-ui {
+            position: relative;
+            height: 100vh; width: 100%;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10;
+        }
+
+        .glass-box {
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 20px; border-radius: 20px;
+            text-align: center; color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            max-width: 450px; width: 90%;
+        }
+
+        h1 { font-size: 2.2rem; margin-bottom: 15px; color: #ff4d6d; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; }
+
+        .btn-magic {
+            background: #ff4d6d; color: white; border: none;
+            padding: 15px 40px; border-radius: 50px;
+            font-size: 1.3rem; font-weight: bold; cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            position: absolute; bottom: -10%;
+            color: #ff4d6d; font-size: 25px;
+            pointer-events: none; z-index: 5;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        #final-msg { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image" id="bg"></div>
+
+    <audio id="myMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-ui">
+        <div class="glass-box" id="box">
+            <div id="intro-state">
+                <div style="font-size: 60px; margin-bottom: 10px;">🎁</div>
+                <h1>Prête pour ton cadeau ?</h1>
+                <p>Enzel 3al button bech tchouf el surprise mte3ek...</p>
+                <button class="btn-magic" onclick="reveal()">Ouvrir ❤️</button>
+            </div>
+
+            <div id="final-msg">
+                <h1>Joyeux Anniversaire! 🎉❤️</h1>
+                <p>Kol 3am w enti bkhir ya hobbb, nchallah rabi y3tik ma tetmana w ydawem 3echretna ❤️ !</p>
+                <div style="font-size: 40px;">🎂👑🥂</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function reveal() {
+            const music = document.getElementById('myMusic');
+            music.play().catch(e => console.log("Music error"));
+
+            const bg = document.getElementById('bg');
+            bg.style.opacity = "1";
+            bg.style.transform = "scale(1.05)";
+
+            document.getElementById('intro-state').style.display = 'none';
+            document.getElementById('final-msg').style.display = 'block';
+
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
